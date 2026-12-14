@@ -1,0 +1,12 @@
+{
+  "name": "course-of-one",
+  "description": "The Course of One plugin for Claude Code.",
+  "owner": { "name": "Giel Goudsmit", "url": "https://github.com/goudsmit" },
+  "plugins": [
+    {
+      "name": "aitutor",
+      "source": "./",
+      "description": "Write a personal course and publish it through the Course of One app."
+    }
+  ]
+}

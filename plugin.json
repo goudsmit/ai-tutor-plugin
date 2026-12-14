@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aitutor",
+  "version": "0.1.0",
+  "description": "Write a personal course as a Git repository and publish it to your devices through the Course of One app (macOS).",
+  "author": { "name": "Giel Goudsmit", "url": "https://github.com/goudsmit" },
+  "homepage": "https://github.com/goudsmit/ai-tutor-plugin",
+  "repository": "https://github.com/goudsmit/ai-tutor-plugin",
+  "keywords": ["learning", "course", "curriculum", "tutor"]
+}

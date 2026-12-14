@@ -1,0 +1,32 @@
+#!/bin/sh
+# Launcher for the aitutor command that ships with this plugin.
+# Claude Code puts this folder on PATH; other hosts run it by path.
+# It runs the signed and notarized binary in ../libexec, or the absolute
+# path in AITUTOR_CLI (for development), and says what is missing otherwise.
+# Exit 4 means the command itself cannot run here; with --json the reason
+# is a JSON object like the command's own errors.
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cli=${AITUTOR_CLI:-"$here/../libexec/aitutor"}
+
+fail() {
+    code=$1; message=$2
+    case " $* " in
+        *" --json "*) printf '{"ok": false, "error": {"code": "%s", "message": "%s"}}\n' "$code" "$message" ;;
+        *) echo "$message" >&2 ;;
+    esac
+    exit 4
+}
+
+json=""
+for arg in "$@"; do [ "$arg" = "--json" ] && json="--json"; done
+
+if [ "$(uname -s)" != "Darwin" ]; then
+    fail not_macos "aitutor needs macOS: the Course of One app on a Mac publishes the course." $json
+fi
+
+if [ ! -x "$cli" ]; then
+    fail command_missing "The aitutor command is not in this version of the plugin yet, so courses cannot be checked or published from here. See docs/plugin-install.md." $json
+fi
+
+exec "$cli" "$@"
