@@ -1,0 +1,21 @@
+#!/bin/sh
+# Launcher for the aitutor command that ships with this plugin.
+# Claude Code puts this folder on PATH; other hosts run it by path.
+# It runs the signed and notarized binary in ../libexec, or one named by
+# AITUTOR_CLI (for development), and says what is missing otherwise.
+
+here=$(cd "$(dirname "$0")" && pwd)
+cli=${AITUTOR_CLI:-"$here/../libexec/aitutor"}
+
+if [ "$(uname -s)" != "Darwin" ]; then
+    echo "aitutor needs macOS: the Course of One app on a Mac publishes the course." >&2
+    exit 2
+fi
+
+if [ ! -x "$cli" ]; then
+    echo "The aitutor command is not in this plugin yet ($cli)." >&2
+    echo "Update the plugin, or see docs/plugin-install.md in the plugin folder." >&2
+    exit 3
+fi
+
+exec "$cli" "$@"

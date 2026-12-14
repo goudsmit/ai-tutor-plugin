@@ -1,0 +1,12 @@
+{
+  "name": "course-of-one",
+  "interface": { "displayName": "Course of One" },
+  "plugins": [
+    {
+      "name": "aitutor",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education"
+    }
+  ]
+}
