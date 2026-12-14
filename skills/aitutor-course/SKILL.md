@@ -14,9 +14,9 @@ device signed in to that Apple ID.
 
 1. Run `aitutor version`. If the command is not found, run the launcher that
    ships with this plugin: `bin/aitutor` in the plugin folder (two levels up
-   from this skill's folder). If that reports the app or the command is
-   missing, point the learner to `docs/plugin-install.md` in the plugin and
-   stop.
+   from this skill's folder). Exit 4 means the command cannot run on this
+   machine (`command_missing`, `not_macos`): tell the learner what it says,
+   point them to `docs/plugin-install.md` in the plugin, and stop.
 2. Run `aitutor guide`. It prints the course format, module rules and quality
    bar for this version of the command. Follow it; where this skill and the
    guide differ on format, the guide wins.
@@ -96,9 +96,10 @@ Ask before publishing. Then run `aitutor publish <folder> --json`.
 - An `error.code` of `not_signed_in` or `quota_exceeded` is for the learner
   to fix in System Settings.
 
-Commit `.aitutor/published.json` after a publish. It records what is live and
-protects chapter and exercise IDs: never rename or delete an ID the guide
-reports as live.
+After a publish, commit `.aitutor/published.json` and any new files in
+`data/device/` (the publish also brings back the learner's answers; commit
+them unchanged). `published.json` records what is live and protects chapter
+and exercise IDs: never rename or delete an ID the guide reports as live.
 
 ## Rules
 

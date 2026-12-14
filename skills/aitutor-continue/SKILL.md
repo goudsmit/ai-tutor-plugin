@@ -20,8 +20,11 @@ files in `data/device/` before you suggest anything.
    submitted exercise answers from iCloud and writes new ones to
    `data/device/<time>-<run>.json`. A run that finds nothing new writes no
    file. `aitutor publish` does the same after publishing.
-2. If it fails with `not_signed_in` or `network`, tell the learner; "no new
-   results" is only true when the command succeeded.
+2. If it exits non-zero, tell the learner the error code and message and
+   stop there: `not_signed_in` and `network` are for them to fix, exit 3
+   means the app did not answer, and exit 4 means the command cannot run
+   (see `docs/plugin-install.md`). "No new results" is only true when the
+   command succeeded.
 3. Commit the new files as they are. Never edit or delete files in
    `data/device/`; they are the record of what the learner submitted.
 
@@ -61,4 +64,5 @@ lesson, keep every chapter and exercise ID that is live (the guide and
 
 Commit after each step, then ask before `aitutor publish <folder> --json`.
 A publish also sends `data/progress.json`, so the learner's devices show the
-assessed status of each lesson.
+assessed status of each lesson, and brings back new answers: commit
+`.aitutor/published.json` and new `data/device/` files afterwards.

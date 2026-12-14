@@ -21,8 +21,10 @@ claude plugin marketplace add goudsmit/ai-tutor-plugin
 claude plugin install aitutor@course-of-one
 ```
 
-Inside a Claude Code session the same works as
-`/plugin install aitutor --marketplace goudsmit/ai-tutor-plugin`.
+Inside a Claude Code session (2.1.275 or later) one command does both:
+`/plugin install aitutor --marketplace goudsmit/ai-tutor-plugin`. On older
+versions use `/plugin marketplace add goudsmit/ai-tutor-plugin`, then
+`/plugin install aitutor@course-of-one`.
 
 ### Codex and the ChatGPT desktop app
 
@@ -59,7 +61,7 @@ assistant how you are doing.
 
 | Message | What to do |
 | --- | --- |
-| `The aitutor command is not in this plugin yet` | Update the plugin: `claude plugin update aitutor@course-of-one`. |
+| `command_missing` (`The aitutor command is not in this version of the plugin yet`) | Publishing is not available in this version. When a release adds it, update: `claude plugin update aitutor@course-of-one`, or in Codex `codex plugin marketplace upgrade` and add the plugin again. |
 | `app_not_installed` | Install Course of One on this Mac (step 1). |
 | `not_signed_in` | Sign in to iCloud in System Settings. |
 | `timeout` | Open Course of One to see what it is doing, then try again. |
